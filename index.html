@@ -56,6 +56,7 @@
       </nav>
       <a class="nav-cta" href="https://apps.apple.com/de/app/schichtfrei-schichtkalender/id6837805236">Laden</a>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -93,9 +94,9 @@
     </section>
 
     <!-- Pain -->
-    <section class="pain reveal">
+    <section class="pain reveal" data-par>
       <p class="pain-q">„Wann hast du denn mal frei?“</p>
-      <p class="pain-a">Wer Schicht arbeitet, kennt die Frage. Und das Ritual danach: Screenshots vom Dienstplan im Gruppenchat, Hin und Her, am Ende klappt es doch nicht. <strong>Schichtfrei macht daraus einen Blick.</strong></p>
+      <p class="pain-a"><span class="fill">Wer Schicht arbeitet, kennt die Frage. Und das Ritual danach: Screenshots vom Dienstplan im Gruppenchat, Hin und Her, am Ende klappt es doch nicht. <strong>Schichtfrei macht daraus einen Blick.</strong></span></p>
     </section>
 
     <!-- Steps -->
@@ -125,7 +126,7 @@
 
     <!-- Features -->
     <section class="features" id="funktionen">
-      <article class="feat reveal" style="--tint:160">
+      <article data-par class="feat reveal" style="--tint:160">
         <div class="feat-art"><img src="img/phone-gemeinsam.webp" alt="Tagesansicht Gemeinsam: Schichten von dir, Jana, Tom und Lea nebeneinander, unten ein grüner Block von 18 bis 23 Uhr, an dem alle frei haben." width="318" height="690" loading="lazy"></div>
         <div class="feat-copy">
           <span class="kicker"><i></i>Gemeinsam</span>
@@ -139,7 +140,7 @@
         </div>
       </article>
 
-      <article class="feat flip reveal" style="--tint:240">
+      <article data-par class="feat flip reveal" style="--tint:240">
         <div class="feat-art"><img src="img/phone-scan.webp" alt="Dienstplan scannen: ein Teamplan als Tabelle, die eigene Zeile ist markiert, darunter die erkannten Dienste der Woche." width="318" height="690" loading="lazy"></div>
         <div class="feat-copy">
           <span class="kicker"><i></i>Dienstplan scannen</span>
@@ -153,7 +154,7 @@
         </div>
       </article>
 
-      <article class="feat reveal" style="--tint:45">
+      <article data-par class="feat reveal" style="--tint:45">
         <div class="feat-art"><img src="img/phone-umfragen.webp" alt="Umfrage Pizza-Abend mit drei Zeitfenstern, beim ersten können alle." width="318" height="690" loading="lazy"></div>
         <div class="feat-copy">
           <span class="kicker"><i></i>Umfragen</span>
@@ -167,7 +168,7 @@
         </div>
       </article>
 
-      <article class="feat flip reveal" style="--tint:88">
+      <article data-par class="feat flip reveal" style="--tint:88">
         <div class="feat-art"><img src="img/phone-boerse.webp" alt="Schichtbörse mit 40 Karma-Coins und zwei Freunden, die Ersatz für eine Schicht suchen." width="318" height="690" loading="lazy"></div>
         <div class="feat-copy">
           <span class="kicker"><i></i>Schichtbörse</span>
@@ -180,7 +181,7 @@
         </div>
       </article>
 
-      <article class="feat reveal" style="--tint:290">
+      <article data-par class="feat reveal" style="--tint:290">
         <div class="feat-art"><img src="img/phone-eintragen.webp" alt="Monatskalender Dezember mit farbigen Schichten, unten die Leiste Schnell eintragen mit Früh, Spät, Nacht und Frei." width="318" height="690" loading="lazy"></div>
         <div class="feat-copy">
           <span class="kicker"><i></i>Schnell eintragen</span>
@@ -237,7 +238,7 @@
 
     <!-- Privacy -->
     <section class="privacy" id="privat">
-      <div class="privacy-in reveal">
+      <div class="privacy-in reveal" data-par>
         <div class="privacy-copy">
           <span class="kicker light"><i></i>Privatsphäre</span>
           <h2>Du entscheidest, <em>wer was sieht.</em></h2>
@@ -300,7 +301,7 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="final reveal">
+    <section class="final reveal" data-par>
       <img src="icon.png" alt="" width="88" height="88">
       <h2>Euer nächster freier Abend <em>wartet schon.</em></h2>
       <p>Lade Schichtfrei, trag deine Schichten ein und lade deine Leute ein.</p>
@@ -325,20 +326,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        els.forEach(function (e) { e.classList.add('in'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      els.forEach(function (e) { io.observe(e); });
-    })();
-  </script>
+  <script src="motion.js"></script>
 </body>
 </html>

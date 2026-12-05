@@ -179,6 +179,13 @@ footer a { color: var(--muted); }
 .pain-q { font-weight: 900; font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 18px; }
 .pain-a { font-size: clamp(18px, 1.8vw, 21px); color: var(--secondary); margin: 0; }
 .pain-a strong { color: var(--ink); font-weight: 900; }
+.pain-a .fill {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--secondary), var(--secondary));
+  background-size: clamp(0%, (var(--p) - 0.18) * 260%, 100%) 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.pain-a .fill strong { color: transparent; }
 
 /* section heads */
 .sec-head { text-align: center; max-width: 760px; margin: 0 auto 40px; }
@@ -207,8 +214,7 @@ footer a { color: var(--muted); }
     oklch(0.965 0.03 var(--tint));
 }
 .feat-art { align-self: end; display: flex; justify-content: center; }
-.feat-art img { width: 300px; margin-bottom: -170px; filter: var(--phone-shadow); transform: translateY(24px); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.feat.in .feat-art img, html:not(.js) .feat-art img { transform: translateY(0); }
+.feat-art img { width: 300px; margin-bottom: -170px; filter: var(--phone-shadow); }
 .feat-copy { padding-bottom: 56px; max-width: 470px; }
 .feat-copy p { font-size: 18px; color: var(--secondary); margin: 16px 0 0; }
 .feat.flip .feat-art { order: 2; }
@@ -302,9 +308,78 @@ footer a { color: var(--muted); }
 .js .step.reveal:nth-child(2), .js .tile.reveal:nth-child(3n+2) { transition-delay: .08s; }
 .js .step.reveal:nth-child(3), .js .tile.reveal:nth-child(3n+3) { transition-delay: .16s; }
 
+/* ---------- motion ---------- */
+/* Scroll values come from motion.js: --sp (page), --hp (hero), --p (each [data-par] element). */
+:root { --sp: 0; }
+.hero { --hp: 0; }
+[data-par] { --p: 0.5; }
+.pain { --p: 1; }
+
+.nav.scrolled { border-bottom-color: var(--line); }
+.progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--action);
+  transform-origin: 0 50%; transform: scaleX(var(--sp)); pointer-events: none;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes phone-in-front { from { opacity: 0; transform: translateY(90px) rotate(10deg); } to { opacity: 1; transform: rotate(3deg); } }
+@keyframes phone-in-back { from { opacity: 0; transform: translateY(110px) rotate(-15deg) scale(.86); } to { opacity: .96; transform: rotate(-7deg) scale(.9); } }
+@keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes draw { from { transform: rotate(-1.2deg) scaleX(0); } to { transform: rotate(-1.2deg) scaleX(1); } }
+
+/* hero: entrance */
+.js .hero-copy > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.js .hero-copy > :nth-child(2) { animation-delay: .08s; }
+.js .hero-copy > :nth-child(3) { animation-delay: .16s; }
+.js .hero-copy > :nth-child(4) { animation-delay: .24s; }
+.js .hero-copy > :nth-child(5) { animation-delay: .32s; }
+.js .hero h1 em::after { transform-origin: 0 50%; animation: draw .8s cubic-bezier(.6,0,.2,1) .6s both; }
+.js .phone-front { animation: phone-in-front 1.1s cubic-bezier(.2,.7,.2,1) .15s both; }
+.js .phone-back { animation: phone-in-back 1.2s cubic-bezier(.2,.7,.2,1) .3s both; }
+.js .chip-a { animation: pop .55s cubic-bezier(.3,1.5,.5,1) .85s both, float 6s ease-in-out 1.4s infinite; }
+.js .chip-b { animation: pop .55s cubic-bezier(.3,1.5,.5,1) 1s both, float 7s ease-in-out 1.6s infinite; }
+.js .chip-c { animation: pop .55s cubic-bezier(.3,1.5,.5,1) 1.15s both, float 6.5s ease-in-out 1.8s infinite; }
+
+/* hero: parallax while scrolling away (translate/rotate compose with the transforms above) */
+.hero-copy { translate: 0 calc(var(--hp) * 90px); opacity: calc(1 - var(--hp) * 1.15); }
+.phone-front { translate: 0 calc(var(--hp) * -130px); }
+.phone-back { translate: calc(var(--hp) * -20px) calc(var(--hp) * -50px); rotate: calc(var(--hp) * -6deg); }
+.chip-a { translate: 0 calc(var(--hp) * -220px); }
+.chip-b { translate: calc(var(--hp) * -50px) calc(var(--hp) * -170px); }
+.chip-c { translate: 0 calc(var(--hp) * -280px); }
+.hero-art .glow { scale: calc(1 + var(--hp) * .5); opacity: calc(1 - var(--hp) * .9); }
+
+/* feature rows: phone drifts up and straightens as the card passes */
+.feat-art img { translate: 0 calc((0.55 - var(--p)) * 220px); rotate: calc((0.5 - var(--p)) * 8deg); }
+.feat.flip .feat-art img { rotate: calc((var(--p) - 0.5) * 8deg); }
+.privacy-art img { translate: 0 calc((0.55 - var(--p)) * 200px); rotate: calc((var(--p) - 0.5) * 6deg); }
+
+/* staggered copy */
+.js .feat-copy > *, .js .privacy-copy > * {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i, 0) * 80ms + 120ms);
+}
+.js .in .feat-copy > *, .js .in .privacy-copy > * { opacity: 1; transform: none; }
+.js .ticks li { opacity: 0; translate: -12px 0; transition: opacity .5s ease, translate .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms + 450ms); }
+.js .in .ticks li { opacity: 1; translate: 0 0; }
+
+/* highlighter draws in */
+.js .reveal h2 em::after { transform: rotate(-1.2deg) scaleX(0); transform-origin: 0 50%; transition: transform .8s cubic-bezier(.6,0,.2,1) .45s; }
+.js .reveal.in h2 em::after { transform: rotate(-1.2deg) scaleX(1); }
+
+/* small pops */
+.js .step .num, .js .tile svg { opacity: 0; scale: .4; transition: opacity .3s ease, scale .6s cubic-bezier(.3,1.6,.5,1); transition-delay: .3s; }
+.js .step.in .num, .js .tile.in svg { opacity: 1; scale: 1; }
+.js .who .tags li { opacity: 0; scale: .85; transition: opacity .4s ease, scale .5s cubic-bezier(.3,1.5,.5,1); transition-delay: calc(var(--i, 0) * 45ms + 250ms); }
+.js .who.in .tags li { opacity: 1; scale: 1; }
+.js .final img { opacity: 0; scale: .5; rotate: -25deg; transition: opacity .4s ease, scale .8s cubic-bezier(.3,1.5,.5,1), rotate .8s cubic-bezier(.3,1.5,.5,1); }
+.js .final.in img { opacity: 1; scale: 1; rotate: 0deg; }
+
 @media (prefers-reduced-motion: reduce) {
-  .chip { animation: none; }
-  .js .reveal, .feat-art img { transition: none; transform: none; }
+  .chip, .js .chip-a, .js .chip-b, .js .chip-c, .js .hero-copy > *, .js .phone-front, .js .phone-back, .js .hero h1 em::after { animation: none; }
+  .js .reveal, .js .reveal *, .js .reveal h2 em::after { transition: none !important; }
+  .progress { display: none; }
 }
 
 /* ---------- responsive ---------- */
