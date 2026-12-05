@@ -3,53 +3,342 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Schichtfrei – gemeinsame freie Zeit trotz Schichtdienst</title>
-  <meta name="description" content="Schichtfrei zeigt dir auf einen Blick, wann du und deine Freunde trotz Schichtdienst gemeinsam frei habt.">
+  <title>Schichtfrei – Schichtkalender mit Freunden teilen und gemeinsam frei haben</title>
+  <meta name="description" content="Schichtfrei zeigt dir auf einen Blick, wann du und deine Freunde trotz Schichtdienst gemeinsam frei habt. Dienstplan abfotografieren, Termin abstimmen, Schichten tauschen. Gratis für iPhone, ohne Werbung, ohne Tracking.">
+  <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17151c" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6837805236">
+  <link rel="canonical" href="https://schichtfrei.com/">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Schichtfrei">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://schichtfrei.com/">
+  <meta property="og:title" content="Schichtfrei – Wann habt ihr alle frei?">
+  <meta property="og:description" content="Schichten teilen, frei treffen. Gratis im App Store.">
+  <meta property="og:image" content="https://schichtfrei.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Schichtfrei: Schichtkalender",
+    "operatingSystem": "iOS 17.0 oder neuer",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": "de",
+    "url": "https://schichtfrei.com/",
+    "downloadUrl": "https://apps.apple.com/de/app/schichtfrei-schichtkalender/id6837805236",
+    "image": "https://schichtfrei.com/img/og.jpg",
+    "description": "Schichtkalender, den du mit Freunden teilst: sieh auf einen Blick, wann ihr trotz Schichtdienst gemeinsam frei habt.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="./"><img src="icon.png" alt=""><span>Schichtfrei</span></a>
-    </header>
+<body class="home">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
 
-    <main>
-      <section class="hero">
-        <img src="icon.png" alt="Schichtfrei App-Symbol">
-        <h1>Endlich wieder gemeinsam frei.</h1>
-        <p>Trag deine Schichten ein, teile sie mit Freunden und sieh sofort, wann ihr alle Zeit habt. Ohne Werbung, ohne Tracking.</p>
-        <div class="stores">
-          <!-- Replace href="#" with the App Store link once the app is live, and drop the "soon" class. -->
-          <a class="store soon" href="#" aria-disabled="true"><small>Bald im</small><b>App Store</b></a>
-          <span class="store soon"><small>Demnächst bei</small><b>Google Play</b></span>
-        </div>
-      </section>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36"><span>Schichtfrei</span></a>
+      <nav aria-label="Seitenbereiche">
+        <a href="#funktionen">Funktionen</a>
+        <a href="#so-gehts">So geht's</a>
+        <a href="#privat">Privatsphäre</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="https://apps.apple.com/de/app/schichtfrei-schichtkalender/id6837805236">Laden</a>
+    </div>
+  </header>
 
-      <section class="features">
-        <div class="feature">
-          <h3><span class="dot"></span>Schichten in Sekunden</h3>
-          <p>Vorlagen für Früh, Spät, Nacht und ganze Rhythmen. Oder den Dienstplan einfach abfotografieren.</p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <span class="pill"><i></i>Neu im App Store · gratis</span>
+          <h1>Endlich wieder <em>gemeinsam frei.</em></h1>
+          <p class="lead">Du arbeitest Früh, Jana Spät, Tom Nacht. Schichtfrei legt eure Dienstpläne übereinander und zeigt in Sekunden, wann ihr alle Zeit habt.</p>
+          <div class="cta-row">
+            <a class="appstore" href="https://apps.apple.com/de/app/schichtfrei-schichtkalender/id6837805236">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+              <span><small>Laden im</small><b>App Store</b></span>
+            </a>
+            <a class="ghost" href="#so-gehts">So funktioniert's</a>
+          </div>
+          <ul class="facts">
+            <li>Gratis</li>
+            <li>Keine Werbung</li>
+            <li>Kein Tracking</li>
+            <li>iPhone · Android folgt</li>
+          </ul>
         </div>
-        <div class="feature">
-          <h3><span class="dot"></span>Gemeinsam frei</h3>
-          <p>Schichtfrei rechnet aus, wann du mit Freunden oder einer Gruppe Zeit hast, und schlägt Termine vor.</p>
-        </div>
-        <div class="feature">
-          <h3><span class="dot"></span>Umfragen und Börse</h3>
-          <p>Termin abstimmen, Schicht abgeben oder übernehmen. Alles mit den Leuten, die du selbst einlädst.</p>
-        </div>
-      </section>
-    </main>
 
-    <footer>
-      <span>© 2026 Schichtfrei</span>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="mailto:info@schichtfrei.com">info@schichtfrei.com</a>
-    </footer>
-  </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="glow"></div>
+          <img class="phone phone-back" src="img/phone-umfragen.webp" alt="" width="318" height="690">
+          <img class="phone phone-front" src="img/phone-gemeinsam.webp" alt="" width="318" height="690" fetchpriority="high">
+          <div class="chip chip-a"><span class="av">T</span>Tom hat Freitag auch frei</div>
+          <div class="chip chip-b"><span class="dot"></span>18–23 Uhr · alle frei</div>
+          <div class="chip chip-c"><span class="coin">+1</span>Schicht übernommen</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain -->
+    <section class="pain reveal">
+      <p class="pain-q">„Wann hast du denn mal frei?“</p>
+      <p class="pain-a">Wer Schicht arbeitet, kennt die Frage. Und das Ritual danach: Screenshots vom Dienstplan im Gruppenchat, Hin und Her, am Ende klappt es doch nicht. <strong>Schichtfrei macht daraus einen Blick.</strong></p>
+    </section>
+
+    <!-- Steps -->
+    <section class="steps" id="so-gehts">
+      <div class="sec-head reveal">
+        <span class="kicker">So geht's</span>
+        <h2>In drei Schritten zum <em>freien Abend.</em></h2>
+      </div>
+      <ol class="step-list">
+        <li class="step reveal">
+          <span class="num">1</span>
+          <h3>Schichten rein</h3>
+          <p>Vorlage antippen, ganzen Rhythmus eintragen oder den Dienstplan einfach abfotografieren.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">2</span>
+          <h3>Freunde verbinden</h3>
+          <p>Über ihren Benutzernamen oder einen Einladungslink. Jede Seite bestimmt selbst, was die andere sieht.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">3</span>
+          <h3>Gemeinsam frei sehen</h3>
+          <p>Der grüne Block ist eure gemeinsame Zeit. Ein Tipp, und die Umfrage für den Abend steht.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="funktionen">
+      <article class="feat reveal" style="--tint:160">
+        <div class="feat-art"><img src="img/phone-gemeinsam.webp" alt="Tagesansicht Gemeinsam: Schichten von dir, Jana, Tom und Lea nebeneinander, unten ein grüner Block von 18 bis 23 Uhr, an dem alle frei haben." width="318" height="690" loading="lazy"></div>
+        <div class="feat-copy">
+          <span class="kicker"><i></i>Gemeinsam</span>
+          <h2>Wann habt ihr <em>alle frei?</em></h2>
+          <p>Schichtfrei legt eure Schichtpläne übereinander und rechnet die freien Fenster aus. Als Balken, Heatmap oder Liste.</p>
+          <ul class="ticks">
+            <li>Filter nach Dauer: zwei Stunden, halber oder ganzer Tag</li>
+            <li>Gruppen für Freundeskreis, Team oder Familie</li>
+            <li>Deine Schlafenszeit zählt nicht als frei</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat flip reveal" style="--tint:240">
+        <div class="feat-art"><img src="img/phone-scan.webp" alt="Dienstplan scannen: ein Teamplan als Tabelle, die eigene Zeile ist markiert, darunter die erkannten Dienste der Woche." width="318" height="690" loading="lazy"></div>
+        <div class="feat-copy">
+          <span class="kicker"><i></i>Dienstplan scannen</span>
+          <h2>Plan knipsen. <em>Fertig.</em></h2>
+          <p>Foto, Screenshot oder PDF: Schichtfrei findet deine Zeile im Teamplan und trägt deine Dienste ein. Gelesen wird direkt auf deinem iPhone.</p>
+          <ul class="ticks">
+            <li>Teampläne, Listen, Monatskalender</li>
+            <li>Kürzel wie F, S, N lernt die App einmal</li>
+            <li>Vor dem Übernehmen alles prüfen</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat reveal" style="--tint:45">
+        <div class="feat-art"><img src="img/phone-umfragen.webp" alt="Umfrage Pizza-Abend mit drei Zeitfenstern, beim ersten können alle." width="318" height="690" loading="lazy"></div>
+        <div class="feat-copy">
+          <span class="kicker"><i></i>Umfragen</span>
+          <h2>Pizza? <em>Ein Tipp.</em></h2>
+          <p>Schlag freie Zeitfenster vor, alle stimmen mit einem Tipp ab. Steht der Termin, sagen alle zu oder ab, und das Treffen steht im Kalender.</p>
+          <ul class="ticks">
+            <li>Mehrere Zeitfenster pro Umfrage</li>
+            <li>Passt nicht? Gegenvorschlag machen</li>
+            <li>Direkt in den iPhone-Kalender eintragen</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat flip reveal" style="--tint:88">
+        <div class="feat-art"><img src="img/phone-boerse.webp" alt="Schichtbörse mit 40 Karma-Coins und zwei Freunden, die Ersatz für eine Schicht suchen." width="318" height="690" loading="lazy"></div>
+        <div class="feat-copy">
+          <span class="kicker"><i></i>Schichtbörse</span>
+          <h2>Schicht tauschen, <em>Karma sammeln.</em></h2>
+          <p>Biete Dienste deinen Freunden an oder spring für sie ein. Karma-Coins zeigen, wer wem geholfen hat.</p>
+          <ul class="ticks">
+            <li>Nur unter Leuten, die du selbst einlädst</li>
+            <li>Angebote schließen eine Stunde vor Schichtbeginn</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat reveal" style="--tint:290">
+        <div class="feat-art"><img src="img/phone-eintragen.webp" alt="Monatskalender Dezember mit farbigen Schichten, unten die Leiste Schnell eintragen mit Früh, Spät, Nacht und Frei." width="318" height="690" loading="lazy"></div>
+        <div class="feat-copy">
+          <span class="kicker"><i></i>Schnell eintragen</span>
+          <h2>Dein Monat in <em>30 Sekunden.</em></h2>
+          <p>Tag antippen, Vorlage wählen, der nächste Tag ist schon dran. Oder den ganzen Rhythmus auf einmal.</p>
+          <ul class="ticks">
+            <li>2-, 3-Schicht, Konti, 12 h, 24 h, Pflege, geteilter Dienst</li>
+            <li>Eigene Farbe für jede Schicht</li>
+            <li>Termine aus deinem Kalender übernehmen</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Extras -->
+    <section class="extras">
+      <div class="sec-head reveal">
+        <span class="kicker">Und außerdem</span>
+        <h2>Kleine Dinge, die <em>Zeit sparen.</em></h2>
+      </div>
+      <div class="grid">
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="18" height="8" rx="2.5"/></svg>
+          <h3>Widgets</h3>
+          <p>Nächste Schicht, deine Woche und gemeinsam frei auf Home- und Sperrbildschirm.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <h3>Siri</h3>
+          <p>„Wann kann ich mich mit Jana treffen?“ Siri nennt dir die nächsten freien Zeiten.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M15 14.2c2.6-.3 5 1.2 5.6 4.3"/></svg>
+          <h3>Gruppen</h3>
+          <p>Freundeskreis, Station, Familie: jede Gruppe mit eigenem Symbol.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/></svg>
+          <h3>Plan als Bild teilen</h3>
+          <p>Monat oder Woche als Bild, mit oder ohne Uhrzeiten. Für alle ohne App.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <h3>Mitteilungen</h3>
+          <p>Neue Umfrage, Zusage, übernommene Schicht: du erfährst es, ohne nachzufragen.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <h3>Kalender-Import</h3>
+          <p>Termine aus deinem iPhone-Kalender übernehmen, damit nichts doppelt belegt ist.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy" id="privat">
+      <div class="privacy-in reveal">
+        <div class="privacy-copy">
+          <span class="kicker light"><i></i>Privatsphäre</span>
+          <h2>Du entscheidest, <em>wer was sieht.</em></h2>
+          <p>Dein Dienstplan ist deine Sache. Schichtfrei zeigt nur so viel, wie du freigibst.</p>
+          <ul class="ticks light">
+            <li>Pro Freund: Schichtnamen zeigen oder nur „frei/belegt“</li>
+            <li>Neue Freunde sehen erst mal nur, wann du belegt bist</li>
+            <li>Einzelne Schichten als privat markieren</li>
+            <li>Blockieren und melden, wenn etwas nicht passt</li>
+            <li>Ohne Konto bleibt alles auf deinem iPhone</li>
+            <li>Mit Konto: Server in Frankfurt, jederzeit löschbar</li>
+          </ul>
+        </div>
+        <div class="privacy-art"><img src="img/phone-privat.webp" alt="Freunde und Privatsphäre: für Jana, Tom und Lea jeweils Schichtnamen oder nur frei/belegt wählbar." width="318" height="690" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="who reveal">
+      <h2>Für alle, die nicht <em>nine to five</em> arbeiten.</h2>
+      <ul class="tags">
+        <li>Pflege</li><li>Rettungsdienst</li><li>Gastronomie</li><li>Hotel</li><li>Industrie</li>
+        <li>Polizei</li><li>Feuerwehr</li><li>Einzelhandel</li><li>Logistik</li><li>Sicherheit</li>
+        <li class="all">… und alle, die mit ihnen befreundet sind</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="sec-head reveal">
+        <span class="kicker">Fragen</span>
+        <h2>Gut zu <em>wissen.</em></h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>Was kostet Schichtfrei?</summary>
+          <p>Nichts. Die App ist gratis, ohne Werbung und ohne Tracking.</p>
+        </details>
+        <details class="reveal">
+          <summary>Brauche ich ein Konto?</summary>
+          <p>Zum Eintragen deiner Schichten nicht: ohne Konto bleiben alle Daten auf deinem iPhone. Zum Teilen mit Freunden legst du ein Konto an, mit „Mit Apple anmelden“ oder per E-Mail-Code.</p>
+        </details>
+        <details class="reveal">
+          <summary>Was sehen meine Freunde?</summary>
+          <p>Das legst du für jeden Freund einzeln fest: die Namen deiner Schichten oder nur, wann du frei und wann du belegt bist. Neue Freunde sehen am Anfang nur „belegt“.</p>
+        </details>
+        <details class="reveal">
+          <summary>Welche Dienstpläne kann die App lesen?</summary>
+          <p>Fotos, Screenshots und PDFs von Teamplänen, Listen mit Datum und Monatskalendern. Die Erkennung läuft auf deinem iPhone, das Bild verlässt dein Gerät nicht. Vor dem Übernehmen siehst du jede erkannte Schicht und kannst sie ändern.</p>
+        </details>
+        <details class="reveal">
+          <summary>Gibt es Schichtfrei für Android?</summary>
+          <p>Die Android-Version ist in Arbeit. Bis dahin kannst du Freunden ohne iPhone deinen Plan als Bild schicken.</p>
+        </details>
+        <details class="reveal">
+          <summary>Wo liegen meine Daten?</summary>
+          <p>Mit Konto auf Servern in Frankfurt am Main. Du kannst dein Konto samt allen Daten jederzeit in der App löschen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final reveal">
+      <img src="icon.png" alt="" width="88" height="88">
+      <h2>Euer nächster freier Abend <em>wartet schon.</em></h2>
+      <p>Lade Schichtfrei, trag deine Schichten ein und lade deine Leute ein.</p>
+      <a class="appstore" href="https://apps.apple.com/de/app/schichtfrei-schichtkalender/id6837805236">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+        <span><small>Laden im</small><b>App Store</b></span>
+      </a>
+      <p class="fine">Gratis · iPhone mit iOS 17 oder neuer</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-in">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"><span>Schichtfrei</span></a>
+      <nav aria-label="Rechtliches">
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="mailto:info@schichtfrei.com">info@schichtfrei.com</a>
+      </nav>
+      <span class="copy">© 2026 Schichtfrei</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(function (e) { e.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
 </body>
 </html>
