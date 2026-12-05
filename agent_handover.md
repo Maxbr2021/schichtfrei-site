@@ -8,14 +8,22 @@ Purpose: shared progress tracker between agent sessions for schichtfrei.com (sta
 - Sections: hero (two phones, floating chips), pain line, 3 steps, 5 feature rows (Gemeinsam, Scan, Umfragen, Börse, Schnell eintragen), extras grid, privacy (dark), audience tags, FAQ, final CTA.
 - Phone images are rendered from `design/store/screenshots.html` in the app repo with headless Chrome (phone only, scale 2, transparent background), saved as WebP.
 - Nunito self-hosted; no third-party requests.
+- SEO: keyword set in title/description/h1/h2, `FAQPage` JSON-LD mirrors the visible FAQ, `robots.txt` + `sitemap.xml`.
 - Android not live yet (Play URL 404); the page says "Android folgt".
 
 ## Open todos
 - [ ] Swap the self-made App Store button for Apple's official badge (Apple marketing guidelines).
 - [ ] Add a Google Play button when the Android app is live.
+- [ ] Add schichtfrei.com to Google Search Console and submit `sitemap.xml`.
 - [ ] Fill `StoreLinks.appStoreID = "6837805236"` in the iOS app so the rating row shows.
 
 ## Session log
+
+### 2026-12-05 — branch `redesign/product-page` (copy and SEO)
+- Goal: natural German copy, SEO keywords (geteilter Schichtkalender, Schichtplan teilen, Dienstplan, Schichtplaner, Gruppenkalender, Schichtdienst).
+- Changed `index.html`: title, meta description, Open Graph and JSON-LD texts; h1 now starts with "Der geteilte Schichtkalender"; hero lead rewritten (no more "Dienstpläne übereinander"); intro head for the features section; "Für alle im Schichtdienst" replaces "nine to five"; smaller wording fixes; 2 new FAQ entries (Schichtplan teilen, allein als Schichtkalender) and a `FAQPage` JSON-LD built from the visible FAQ (keep both in sync). New `robots.txt` and `sitemap.xml`.
+- Checks: JSON-LD parses, HTML parses, rendered desktop and 390 px.
+- Open: submit the sitemap in Google Search Console once the page is live.
 
 ### 2026-12-05 — branch `redesign/product-page` (scroll motion)
 - Goal: scroll motion on the start page.
